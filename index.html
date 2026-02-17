@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon-192.png" />
+  <title>Pac Kids</title>
+  <style>
+    :root { --bg:#0b1020; --fg:#e7f0ff; --accent:#7c5cff; --danger:#ff4d6d; --good:#2ee59d; --wall:#2f62ff; }
+    html, body { height:100%; margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial; }
+    #wrap { height:100%; display:flex; flex-direction:column; }
+    header { padding:10px 14px; display:flex; gap:10px; align-items:center; justify-content:space-between; }
+    .pill { background: rgba(255,255,255,0.08); padding: 6px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    button { appearance:none; border:0; padding:10px 14px; border-radius:12px; font-weight:800; cursor:pointer; background:var(--accent); color:white; }
+    button.secondary { background: rgba(255,255,255,0.10); }
+    main { flex:1; display:flex; position:relative; }
+    canvas { width:100%; height:100%; touch-action:none; }
+    #overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.55); padding:20px; }
+    #card { width:min(560px, 92vw); background: rgba(11,16,32,0.95); border:1px solid rgba(255,255,255,0.12); border-radius:18px; padding:18px; box-shadow: 0 16px 50px rgba(0,0,0,0.45); }
+    #card h1 { margin:0 0 8px; font-size:22px; }
+    #card p { margin:0 0 14px; opacity:0.92; line-height:1.45; }
+    #card .row { display:flex; gap:10px; flex-wrap:wrap; }
+    #hint { opacity:0.75; font-size:12px; margin-top:10px; }
+
+    /* D-pad */
+    #dpad { position:absolute; left:14px; bottom:18px; width:160px; height:160px; z-index:10; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:8px; }
+    .pad { background: rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.12); border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:900; user-select:none; -webkit-user-select:none; }
+    .pad:active { background: rgba(124,92,255,0.25); }
+    .pad.empty { background: transparent; border-color: transparent; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <header>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div class="pill">🟡 Pac Kids</div>
+        <div class="pill">Score: <span id="score">0</span></div>
+        <div class="pill">Dots: <span id="dots">0</span></div>
+        <div class="pill">Power: <span id="power">0</span>s</div>
+      </div>
+      <div>
+        <button id="btnPause" class="secondary">Pause</button>
+      </div>
+    </header>
+    <main>
+      <canvas id="game"></canvas>
+
+      <div id="dpad">
+        <div class="pad empty"></div>
+        <div class="pad" data-dir="up">▲</div>
+        <div class="pad empty"></div>
+        <div class="pad" data-dir="left">◀</div>
+        <div class="pad empty"></div>
+        <div class="pad" data-dir="right">▶</div>
+        <div class="pad empty"></div>
+        <div class="pad" data-dir="down">▼</div>
+        <div class="pad empty"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="overlay">
+    <div id="card">
+      <h1 id="title">Pac Kids</h1>
+      <p id="desc">左下の十字キーで動こう。豆を全部食べたらクリア！ おばけに触れたら負け。パワーを取ると7秒間、おばけを食べられる。</p>
+      <div class="row">
+        <button id="btnStart">Start</button>
+        <button id="btnRestart" class="secondary" style="display:none">Retry</button>
+      </div>
+      <div id="hint">Safariで「共有→ホーム画面に追加」でアプリっぽく遊べます</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
